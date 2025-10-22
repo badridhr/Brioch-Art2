@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brioch'Art - L'art de la brioche et de la créativité</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <style>
+        :root {
+            --cream: #f8f5f0;
+            --beige: #e8e0d5;
+            --gold: #d4af37;
+            --brown: #5d4037;
+            --dark: #2c2c2c;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--brown);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            height: 50px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            overflow: hidden;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAACoCAMAAABt9SM9AAAAA1BMVEX///+nxBvIAAAAR0lEQVR4nO3BAQEAAACCIP+vbkhAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAO8GxYgAAb0jQ/cAAAAASUVORK5CYII=');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--gold);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--gold);
+            margin: 0 10px;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--dark);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background-color: var(--gold);
+            bottom: -10px;
+            left: 25%;
+        }
+        
+        /* Gallery Preview */
+        .gallery-preview {
+            background-color: var(--white);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 250px;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: var(--white);
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* About Section */
+        .about {
+            background-color: var(--beige);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        .signature {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--brown);
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 3px solid var(--gold);
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: var(--beige);
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--gold);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #25D366;
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .whatsapp-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        
+        .footer-about {
+            flex: 2;
+        }
+        
+        .footer-links {
+            flex: 1;
+        }
+        
+        .footer-links h3, .footer-social h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-links h3::after, .footer-social h3::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 2px;
+            background-color: var(--gold);
+            bottom: -8px;
+            left: 0;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--beige);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+        
+        .footer-social {
+            flex: 1;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: left 0.3s ease;
+                box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 0 0 30px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.4rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .btn {
+                display: block;
+                margin: 10px 0;
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <custom-navbar></custom-navbar>
+
+    <!-- Hero Section -->
+    <section class="hero relative h-screen flex items-center justify-center text-center text-white overflow-hidden" id="accueil">
+        <div class="hero-background absolute inset-0 bg-cover bg-center z-0" style="background-image: url('http://static.photos/food/1200x630/1')"></div>
+        <div class="hero-overlay absolute inset-0 bg-black bg-opacity-40 z-0"></div>
+        <div class="hero-content max-w-4xl px-5 z-10">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold mb-5 text-white drop-shadow-lg">Brioch'Art</h1>
+            <p class="text-xl md:text-2xl lg:text-3xl mb-8 font-playfair italic drop-shadow-md">LA GOURMANDISE À CHAQUE BOUCHÉE</p>
+            <div class="hero-buttons flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#galerie" class="btn bg-gold text-white px-8 py-3 rounded-full border-2 border-gold hover:bg-transparent hover:text-gold transition-all duration-300">🎨 Voir la galerie complète</a>
+                <a href="#" class="btn bg-transparent text-white px-8 py-3 rounded-full border-2 border-white hover:bg-white hover:text-dark transition-all duration-300">📸 Suivre sur Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Preview -->
+    <section class="gallery-preview bg-white py-20" id="galerie">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="section-title text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-playfair font-semibold text-brown relative inline-block">
+                    Nos Créations
+                    <div class="absolute bottom-0 left-1/4 w-1/2 h-1 bg-gold"></div>
+            </div>
+            <div class="gallery-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div class="gallery-item relative overflow-hidden rounded-lg shadow-lg h-64 transition-transform duration-300 hover:-translate-y-2">
+                    <img src="https://media.discordapp.net/attachments/915464210463457290/1430391342567002133/446C61CF-5EAD-45A4-BCAF-508489629A1F.png?ex=68f99b3f&is=68f849bf&hm=2e7435fd6728a723947033bd3ea85556ea6b3cfa9734ed324682b57b5d99a069&=&format=webp&quality=lossless&width=536&height=820" alt="Brioche artistique" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="gallery-overlay absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent text-white p-5 opacity-0 transition-opacity duration-300 hover:opacity-100">
+                            <h3 class="text-lg font-semibold">Pain Au Chocolat</h3>
+                        </div>
+                    </div>
+                <div class="gallery-item relative overflow-hidden rounded-lg shadow-lg h-64 transition-transform duration-300 hover:-translate-y-2">
+                    <img src="https://media.discordapp.net/attachments/915464210463457290/1430391412670726295/115960BD-D443-4CFE-BC2E-D2A7DA0DF0BE.png?ex=68f99b50&is=68f849d0&hm=51521722389339d122a04a611c37454caf17dce5e8fb82ba2fe32978aedb99a3&=&format=webp&quality=lossless&width=535&height=777" alt="Pâtisserie créative" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="gallery-overlay absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent text-white p-5 opacity-0 transition-opacity duration-300 hover:opacity-100">
+                            <h3 class="text-lg font-semibold">Pain Au Raisin</h3>
+                        </div>
+                    </div>
+                <div class="gallery-item relative overflow-hidden rounded-lg shadow-lg h-64 transition-transform duration-300 hover:-translate-y-2">
+                    <img src="https://media.discordapp.net/attachments/915464210463457290/1430391514940444762/C6DBB02C-3D2E-4726-AE80-F45C39C96053.png?ex=68f99b68&is=68f849e8&hm=4aa9e222b852ef2085c57a409285f72598982790511e49732e5b301978fb23a5&=&format=webp&quality=lossless&width=539&height=837" alt="Dessert gourmand" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="gallery-overlay absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent text-white p-5 opacity-0 transition-opacity duration-300 hover:opacity-100">
+                            <h3 class="text-lg font-semibold">Café Noir</h3>
+                        </div>
+                    </div>
+                <div class="gallery-item relative overflow-hidden rounded-lg shadow-lg h-64 transition-transform duration-300 hover:-translate-y-2">
+                    <img src="https://media.discordapp.net/attachments/915464210463457290/1430392492578045973/89C114A2-978C-49F9-87E0-1A118078B746.png?ex=68f99c51&is=68f84ad1&hm=c9fdd3408753ff4e45352af6b09cc630ff4769fe74ff9fdfdf0ec2f8bc8f81cd&=&format=webp&quality=lossless&width=879&height=939" alt="Viennoiserie artisanale" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="gallery-overlay absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent text-white p-5 opacity-0 transition-opacity duration-300 hover:opacity-100">
+                            <h3 class="text-lg font-semibold">Les New York Rolls</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center">
+                <div class="test">
+
+                <a href="#" class="btn bg-gold text-white px-8 py-3 rounded-full border-2 border-gold hover:bg-transparent hover:text-gold transition-all duration-300">Voir plus sur Instagram</a>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about bg-beige py-20" id="apropos">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="section-title text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-playfair font-semibold text-brown relative inline-block">
+            À Propos
+            <div class="absolute bottom-0 left-1/4 w-1/2 h-1 bg-gold"></div>
+        </div>
+        <div class="about-content flex flex-col lg:flex-row items-center gap-12">
+            <div class="about-image flex-1 rounded-xl overflow-hidden shadow-2xl">
+                <img src="https://cdn.discordapp.com/attachments/915464210463457290/1430392395366666400/image.png?ex=68f99c3a&is=68f84aba&hm=076505242dfd620664ce95459a2793df3f91d0d34b2722a7454d2835527508f6&" alt="Artiste Brioch'Art" class="w-full h-auto">
+            </div>
+            <div class="about-text flex-1">
+                <h2 class="text-2xl md:text-3xl font-playfair font-semibold text-brown mb-5">Brioch'Art</h2>
+                <p class="mb-5">Brioch'Art, c'est la rencontre entre la passion de la pâtisserie et la créativité artistique. Chaque création est pensée comme une œuvre à part entière, où la gourmandise devient un art.</p>
+                <p class="mb-5">Notre approche unique allie techniques traditionnelles et design contemporain pour créer des brioches et pâtisseries qui éveillent tous les sens.</p>
+                <div class="signature italic text-xl text-brown text-center my-8 py-5 border-l-4 border-gold bg-white/50">"La gourmandise à chaque bouchée."</div>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#galerie" class="btn bg-gold text-white px-8 py-3 rounded-full border-2 border-gold hover:bg-transparent hover:text-gold transition-all duration-300 text-center">Voir la galerie</a>
+                    <a href="#contact" class="btn bg-transparent text-brown px-8 py-3 rounded-full border-2 border-brown hover:bg-brown hover:text-white transition-all duration-300 text-center">Contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services py-20" id="services">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="section-title text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-playfair font-semibold text-brown relative inline-block">
+            Nos Services
+            <div class="absolute bottom-0 left-1/4 w-1/2 h-1 bg-gold"></div>
+        </div>
+        <div class="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="service-card bg-white p-8 rounded-xl text-center shadow-lg transition-transform duration-300 hover:-translate-y-2">
+                <div class="service-icon text-4xl text-gold mb-5">
+                    <i class="fas fa-birthday-cake"></i>
+                </div>
+                <h3 class="text-xl font-playfair font-semibold mb-4">Créations personnalisées</h3>
+                <p class="text-dark">Des brioches et pâtisseries uniques créées spécialement pour vos événements et occasions spéciales.</p>
+            </div>
+            <div class="service-card bg-white p-8 rounded-xl text-center shadow-lg transition-transform duration-300 hover:-translate-y-2">
+                <div class="service-icon text-4xl text-gold mb-5">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3 class="text-xl font-playfair font-semibold mb-4">Expositions et collaborations</h3>
+                <p class="text-dark">Participez à nos expositions culinaires ou collaborez avec nous pour des projets artistiques uniques.</p>
+            </div>
+            <div class="service-card bg-white p-8 rounded-xl text-center shadow-lg transition-transform duration-300 hover:-translate-y-2">
+                <div class="service-icon text-4xl text-gold mb-5">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="text-xl font-playfair font-semibold mb-4">Ateliers et événements</h3>
+                <p class="text-dark">Apprenez l'art de la brioche créative lors de nos ateliers exclusifs (sur invitation).</p>
+            </div>
+            <div class="service-card bg-white p-8 rounded-xl text-center shadow-lg transition-transform duration-300 hover:-translate-y-2">
+                <div class="service-icon text-4xl text-gold mb-5">
+                    <i class="fas fa-hashtag"></i>
+                </div>
+                <h3 class="text-xl font-playfair font-semibold mb-4">Présence sur les réseaux</h3>
+                <p class="text-dark">Suivez notre actualité et découvrez nos dernières créations sur Instagram et Facebook.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact bg-beige py-20" id="contact">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="section-title text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-playfair font-semibold text-brown relative inline-block">
+            Contact
+            <div class="absolute bottom-0 left-1/4 w-1/2 h-1 bg-gold"></div>
+        </div>
+        <div class="contact-container flex flex-col lg:flex-row gap-12">
+            <div class="contact-form flex-1">
+                <form id="contactForm" class="space-y-6">
+                    <div class="form-group">
+                        <label for="name" class="block font-medium mb-2">Nom</label>
+                        <input type="text" id="name" class="form-control w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-gold focus:outline-none transition-colors duration-300" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="block font-medium mb-2">Email</label>
+                        <input type="email" id="email" class="form-control w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-gold focus:outline-none transition-colors duration-300" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="block font-medium mb-2">Message</label>
+                        <textarea id="message" class="form-control w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-gold focus:outline-none transition-colors duration-300 min-h-[150px] resize-vertical" required></textarea>
+                    </div>
+                    <button type="submit" class="btn bg-gold text-white px-8 py-3 rounded-full border-2 border-gold hover:bg-transparent hover:text-gold transition-all duration-300 w-full">Envoyer</button>
+                </form>
+                <a href="https://wa.me/33612345678" class="whatsapp-btn bg-whatsapp text-white px-6 py-3 rounded-full inline-flex items-center mt-4 hover:bg-whatsapp-dark hover:transform hover:-translate-y-1 transition-all duration-300">
+                    <i class="fab fa-whatsapp mr-3"></i> Me contacter sur WhatsApp
+                </a>
+            </div>
+            <div class="contact-info flex-1">
+                <div class="contact-details mb-8">
+                    <h3 class="text-xl font-playfair font-semibold mb-6">Coordonnées</h3>
+                    <div class="contact-item flex items-center mb-4">
+                        <div class="contact-icon w-10 h-10 bg-gold text-white rounded-full flex items-center justify-center mr-4">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Instagram</p>
+                            <p class="text-dark/80">@brioch.art_</p>
+                        </div>
+                    </div>
+                    <div class="contact-item flex items-center mb-4">
+                        <div class="contact-icon w-10 h-10 bg-gold text-white rounded-full flex items-center justify-center mr-4">
+                            <i class="far fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Email</p>
+                            <p class="text-dark/80">contact@briochart.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <h3 class="text-xl font-playfair font-semibold mb-6">Suivez-nous</h3>
+                    <div class="social-icons flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-gray-200 text-dark rounded-full flex items-center justify-center hover:bg-gold hover:text-white hover:transform hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-200 text-dark rounded-full flex items-center justify-center hover:bg-gold hover:text-white hover:transform hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-200 text-dark rounded-full flex items-center justify-center hover:bg-gold hover:text-white hover:transform hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <custom-footer></custom-footer>
+
+    <!-- Scripts -->
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+            <div class="copyright">
+                <p>&copy; 2025Brioch'Art. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+        
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+            contactForm.reset();
+        });
+        
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                header.style.padding = '5px 0';
+            } else {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                header.style.padding = '15px 0';
+            }
+        });
+    </script>
+</body>
+</html>
